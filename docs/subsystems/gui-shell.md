@@ -623,6 +623,17 @@ security model, the bridge and the reads are in
 [`plugin-page.test.cjs`](../../internal/gui/tests/plugin-page.test.cjs)
 covers it in both engines, every language and a narrow window.
 
+### 上报用量中的 Amp 标识
+
+上报用量中的 `agent: "amp"` 即使没有已连接的 Agent，也由
+[`usageapi.clients`](../../internal/usageapi/usageapi.go) 提供名称 `Amp`
+和官方图标 `amp`。请求筛选器、请求行、分组统计和每日卡片共用该定义；
+已有客户端定义优先，其他未知 Agent 仍使用原始 ID 和通用图标。
+[`pageIconOf`](../../internal/gui/pageday.go) 将内嵌的官方 SVG 交给每日卡片，
+不需要联网获取图标。该显示信息不注册连接器，也不修改 Amp 配置或历史记录。
+验证见 `TestReportedAmpHasOfficialIdentity`、
+`TestConfiguredAmpIdentityTakesPrecedence` 和 `TestAmpLogoIsAvailableToDayCards`。
+
 ### Shared UI rules
 
 - Windows desktop windows and tray panels keep the modal's dimming veil without backdrop blur or saturation: full-window filtering can stall WebView2 while a provider test or sign-in dialog is open. The existing `win` marker from [`layout.js`](../../internal/gui/assets/layout.js) scopes the rule in [`app.css`](../../internal/gui/assets/app.css) to the desktop app; browser pages and other platforms keep their existing effect. `modal-backdrop.test.cjs` checks the computed filter and veil in both engines and modes.

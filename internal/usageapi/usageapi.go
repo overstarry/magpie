@@ -23,12 +23,14 @@ import (
 type Client struct{ ID, Name, Icon string }
 
 // Clients are the agents magpie knows, for their names and logos: set by
-// the GUI (internal/agent imports the gateway, which imports this). Unset,
-// an agent is named by its id.
+// the GUI (internal/agent imports the gateway, which imports this). Without
+// a client or a known reporting identity, an agent is named by its id.
 var Clients func() []Client
 
 func clients() map[string]*Named {
-	out := map[string]*Named{}
+	// Reported usage can name Amp without a gateway-connected agent.
+	// A configured client's identity below still takes precedence.
+	out := map[string]*Named{"amp": {ID: "amp", Name: "Amp", Icon: "amp"}}
 	if Clients == nil {
 		return out
 	}
